@@ -1,0 +1,25 @@
+APP_NAME=unizar-notifier
+DEBUG=true
+
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=notifications
+POSTGRES_USER=app
+POSTGRES_PASSWORD=app
+
+RABBITMQ_URL=amqp://xxxx:xxxx@rabbitmq:5672/
+
+MAIL_TO=xxxx@gmail.com
+MAIL_FROM=xxxx@gmail.com
+MAIL_PASSWORD=xxxx
+MAIL_SUBJECT="Alerta de convocatoria"
+MAIL_SMTP_SERVER=smtp.gmail.com
+MAIL_SMTP_PORT=587
+
+TELEGRAM_BOT_TOKEN=xxxx
+TELEGRAM_CHAT_ID=xxxx
+
+NOTIFICATION_METHOD="telegram"
+
+CALL_CODE=xxxx
+SCRAPER_INTERVAL_SECONDS=3600

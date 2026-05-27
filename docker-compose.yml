@@ -1,0 +1,71 @@
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    container_name: unizar-api
+    volumes:
+      - ./app:/code/app
+      - ./alembic:/code/alembic
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+
+  scraper-worker:
+    build:
+      context: .
+      dockerfile: docker/worker.Dockerfile
+    container_name: scraper-worker
+    command: uv run python -m app.workers.scraper_worker
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+
+  notification-worker:
+    build:
+      context: .
+      dockerfile: docker/worker.Dockerfile
+    container_name: notification-worker
+    command: uv run python -m app.workers.notification_worker
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: notifications
+    ports:
+      - "5432:5432"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    ports:
+      - "5672:5672"
+      - "15672:15672"
