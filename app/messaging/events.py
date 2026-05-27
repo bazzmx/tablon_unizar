@@ -1,0 +1,5 @@
+NOTIFICATION_CREATED = "notification.created"
+NOTIFICATION_PROCESSED = "notification.processed"
+NOTIFICATION_FAILED = "notification.failed"
+NOTIFICATION_RETRY = "notification.retry"
+NOTIFICATION_SENT = "notification.sent"

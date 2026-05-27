@@ -1,0 +1,155 @@
+<!-- templates/notification_email.html -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva notificación UNIZAR</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            color: #222222;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            border-bottom: 2px solid #e5e5e5;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #b30000;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .title {
+            font-size: 24px;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .metadata {
+            margin-top: 24px;
+            margin-bottom: 24px;
+            background-color: #fafafa;
+            border: 1px solid #eeeeee;
+            border-radius: 6px;
+            padding: 16px;
+        }
+
+        .metadata-row {
+            margin-bottom: 10px;
+        }
+
+        .metadata-label {
+            font-weight: bold;
+        }
+
+        .body {
+            font-size: 16px;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .button-container {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #b30000;
+            color: white !important;
+            text-decoration: none;
+            padding: 14px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 13px;
+            color: #777777;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="badge">
+            {{ notification.call_code }}
+        </div>
+
+        <h1 class="title">
+            {{ notification.title }}
+        </h1>
+    </div>
+
+    <div class="metadata">
+
+        <div class="metadata-row">
+            <span class="metadata-label">
+                Número de registro:
+            </span>
+
+            {{ notification.news_number }}
+        </div>
+
+        <div class="metadata-row">
+            <span class="metadata-label">
+                Fecha publicación:
+            </span>
+
+            {% if notification.published_at %}
+                {{ notification.published_at.strftime('%d/%m/%Y') }}
+            {% else %}
+                No disponible
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="body">
+        {{ notification.body }}
+    </div>
+
+    <div class="button-container">
+        <a
+            href="{{ notification.url }}"
+            class="button"
+            target="_blank"
+        >
+            Ver anuncio completo
+        </a>
+    </div>
+
+    <div class="footer">
+        Servicio automático de monitorización de convocatorias UNIZAR
+    </div>
+
+</div>
+
+</body>
+</html>
